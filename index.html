@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="locked">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our Monthsary</title>
+  <meta name="theme-color" content="#e8dcc6">
+
+  <!--
+    FONTS: these load from Google Fonts, so you need internet the first time you open the site.
+    Offline, the site still works and falls back to your computer's own fonts.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Homemade+Apple&family=Special+Elite&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Soft vignette that sits over everything, like the edge of an old album page -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- =====================================================
+       SCENE 1: THE CALENDAR
+       (the calendar itself is built by script.js)
+       ===================================================== -->
+  <section id="calendar-scene" class="scene-calendar" aria-label="Calendar">
+    <div class="desk-ring" aria-hidden="true"></div>
+
+    <div class="calendar-stage" id="calendar-stage">
+      <article class="calendar" id="calendar">
+        <div class="cal-binding" aria-hidden="true"><span class="hole"></span></div>
+
+        <header class="cal-head">
+          <p class="cal-year" id="cal-year"></p>
+          <h1 class="cal-month" id="cal-month"></h1>
+        </header>
+
+        <div class="cal-dow" aria-hidden="true">
+          <span class="is-sun">Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <p class="cal-foot" id="cal-foot"></p>
+      </article>
+
+      <p class="cal-hint" id="cal-hint">
+        <svg viewBox="0 0 60 50" aria-hidden="true"><path d="M30 46 C 16 36, 42 26, 29 9 M 29 9 L 20 19 M 29 9 L 39 16"/></svg>
+        <span id="cal-hint-text"></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       SCENE 2: THE SCRAPBOOK
+       ===================================================== -->
+  <main id="scrapbook" class="scrapbook" aria-label="Photo scrapbook">
+
+    <header class="sb-intro" id="sb-intro">
+      <h2 class="sb-title" id="sb-title"></h2>
+      <p class="sb-sub" id="sb-sub"></p>
+    </header>
+
+    <!-- photo cards are created by script.js from the PHOTOS list -->
+    <div class="sb-photos" id="sb-photos"></div>
+
+    <!-- THE LETTER (text is filled in from script.js) -->
+    <section class="letter-section" id="letter-section" aria-label="A letter">
+      <div class="letter-sheet" id="letter-sheet">
+        <div class="paper-wrap"><div class="paper p-letter" id="letter-paper"></div></div>
+
+        <div class="tape t-caramel pos-letter-top deco"><span class="tape-body"></span></div>
+        <div class="tape t-peach pos-letter-corner deco"><span class="tape-body"></span></div>
+
+        <div class="letter-content">
+          <h2 class="letter-title" id="letter-title"></h2>
+
+          <div class="letter-text" id="letter-text"></div>
+
+          <!-- THE SIGNATURE / CLOSING (text is filled in from script.js) -->
+          <footer class="closing" id="closing">
+            <p class="closing-phrase" id="closing-phrase"></p>
+            <div class="signature-wrap">
+              <p class="signature" id="signature"></p>
+              <svg class="sig-underline" viewBox="0 0 240 22" preserveAspectRatio="none" aria-hidden="true">
+                <path pathLength="1" d="M4 13 C 38 4, 74 18, 118 10 S 196 5, 236 12"/>
+              </svg>
+            </div>
+            <p class="closing-date">
+              <span id="closing-date"></span>
+              <svg class="tiny-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21 C 4 14, 1 10, 1 6.5 C 1 3.4, 3.4 1.5, 6 1.5 C 8.4 1.5, 10.6 3, 12 5 C 13.4 3, 15.6 1.5, 18 1.5 C 20.6 1.5, 23 3.4, 23 6.5 C 23 10, 20 14, 12 21 Z"/></svg>
+            </p>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Layer where the photo burst happens -->
+  <div id="burst-layer" aria-hidden="true"></div>
+
+  <p class="scroll-hint" id="scroll-hint" aria-hidden="true"></p>
+
+  <!-- Music control (appears after she taps the 21st) -->
+  <button class="music-btn" id="music-btn" type="button" aria-label="Pause music" aria-pressed="true" hidden>
+    <span class="vinyl" aria-hidden="true"></span>
+    <svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1"/><rect x="11.5" y="3.5" width="4" height="13" rx="1"/></svg>
+    <svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 L16.5 10 L6 16.5 Z"/></svg>
+    <span class="music-label" id="music-label">music</span>
+  </button>
+
+  <!-- The song itself. The file name is set in script.js (CONFIG.musicFile). -->
+  <audio id="bgm" loop preload="auto"></audio>
+
+  <noscript>
+    <p style="position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#e8dcc6;color:#4a3326;font-family:Georgia,serif;font-size:1.2rem;text-align:center;padding:2rem;">
+      This little scrapbook needs JavaScript turned on to open.
+    </p>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
