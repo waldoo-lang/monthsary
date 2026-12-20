@@ -76,7 +76,7 @@ const LETTER = {
   paragraphs: [
     "Hello love, happy monthsary! This is a little something I made for our monthsary. Sorry if I forgot november's monthsary—I only learned about monthsaries and anniversaries recently, so forgive me. I know I am not good at memorizing dates, but I am sure to forever memorize by heart every 21st and your birthday.",
     "Thank you for choosing me, even when I thought nobody would. You are a miracle and a blessing to me. Through it all you're everything to me, but that doesn't mean you are the only thing in my life. It just means, you have become one of the biggest things in my life and I never EVER want to lose you, because I don't see myself growing anymore without you. All of this is all thanks to God—I never stopped praying even when I was slowly losing hope. He knew the right time and works in mysterious ways. Let's never forget God for the blessings He has given us, and I wish for you and I to grow even more in the future. Thank you for everything, love—for the cake, for choosing me, for everything you do, and for supporting me.",
-    "Happy Monthsary & I Love You"
+    "Happy Monthsary & I Love You 3000."
   ]
 };
 
